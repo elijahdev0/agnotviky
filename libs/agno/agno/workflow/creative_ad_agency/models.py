@@ -220,6 +220,13 @@ class StyleGateReport(BaseModel):
     fonts_locked: bool = False
 
 
+class StyledVisual(BaseModel):
+    """Container tying adjusted visual specs with audit trail."""
+
+    spec: VisualSpec
+    report: StyleGateReport
+
+
 class ImageAsset(BaseModel):
     """Metadata describing the synthesized image."""
 
@@ -337,4 +344,3 @@ class CreativeAdAgencyWorkflowOutput(BaseModel):
     assets: List[CreativeAssetPackage]
     experiment_plan: ExperimentPlan
     performance_update: PerformanceUpdate
-
